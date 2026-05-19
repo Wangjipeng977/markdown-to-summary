@@ -5,67 +5,82 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0-blue)](SKILL.md)
 
-> user provides a markdown document and wants to extract a concise summary
+> Distills long markdown documents into concise summaries — preserves key facts, removes filler
 
 ## What Problem This Solves
 
-Brief paragraph explaining the specific engineering problem this skill solves.
-When triggered: [trigger condition].
+Long README, article, or doc needs to be understood in minutes, not hours. This skill identifies the document type (technical doc, article, meeting notes, changelog) and extracts the essential points while preserving technical accuracy.
+
+**When triggered:** Markdown text + summary/condense/tl;dr intent.
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- **Document type detection** — automatically identifies README, article, meeting notes, or changelog and adapts strategy
+- **Preserves technical accuracy** — keeps exact version numbers, commands, paths, and URLs
+- **Length control** — outputs 20-40% of original length unless user specifies otherwise
+- **Structured output options** — prose paragraphs, bullet lists, or single-sentence tl;dr
 
 ## Quick Start
 
-### Installation
-
 ```bash
 # Via ClawHub
-clawhub install Markdown To Summary
+clawhub install markdown-to-summary
 
 # Or manually
-cp -r Markdown To Summary ~/.openclaw/skills/
+cp -r markdown-to-summary ~/.openclaw/skills/
 ```
 
 ### Usage
 
-```bash
-# Mode 1
-clawhub run Markdown To Summary --mode read
-
-# Mode 2
-clawhub run Markdown To Summary --mode write --input ./data.json
 ```
+/markdown-to-summary
+```
+
+Paste markdown and ask to summarize.
+
+```
+/markdown-to-summary/bullet
+```
+
+Outputs key points as a quick-scan bullet list.
+
+```
+/markdown-to-summary/tl-dr
+```
+
+Single sentence + one paragraph maximum.
+
+## Modes
+
+| Mode | Description |
+|------|-------------|
+| `/markdown-to-summary` | Concise prose summary, ~20-30% of original |
+| `/markdown-to-summary/bullet` | Key points as structured bullets |
+| `/markdown-to-summary/tl-dr` | Absolute shortest: 1 sentence + 1 paragraph |
+
+## Examples
+
+| Input | Output |
+|-------|--------|
+| 2000-word README | Preserves: prerequisites, key commands, architecture. Drops: installation chatter |
+| Changelog with 20 entries | Groups: 3 features, 5 fixes, 1 breaking change |
+| API doc with code examples | Code block kept as reference, surrounding text summarized |
+| Article with digression | Skips tangent, keeps main argument and evidence |
 
 ## Directory Structure
 
 ```
-Markdown To Summary/
-├── SKILL.md          # Entry point
-├── LICENSE           # MIT
-├── README.md         # This file
-├── README_zh.md      # Chinese version
-├── CONTRIBUTING.md    # Contribution guide
+markdown-to-summary/
+├── SKILL.md
+├── LICENSE
+├── README.md
+├── README_zh.md
+├── CONTRIBUTING.md
 ├── .gitignore
-├── references/       # Templates and schemas
-│   └── ...
-└── scripts/          # Helper scripts (if any)
-    └── ...
+├── references/       # Document type taxonomies, length guidelines
+└── tests/
 ```
-
-## Configuration
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `API_KEY` | Yes | API key for the service |
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
-
----
-
-Powered by [MiniMax](https://minimax.io).
+MIT License — see [LICENSE](LICENSE).
